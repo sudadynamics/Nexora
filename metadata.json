@@ -1,0 +1,6 @@
+{
+  "name": "Sosyal Medya Paylaşım Otomasyonu",
+  "description": "Facebook, Instagram ve Telegram hesaplarınıza tek tıklamayla aynı anda veya seçerek paylaşım yapmanızı sağlayan yapay zeka destekli otomasyon paneli.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
