@@ -1,0 +1,85 @@
+{
+  "users": [
+    {
+      "id": "b6400e22-d08a-4ba4-b6aa-6157259b2e59",
+      "username": "furkan",
+      "passwordHash": "8e985e0d8e29b0d29b8420a84e7bc77643c0b655622237dadd7690e2e7cd5efd5fd5fcdc428e6fe05758091f93ee49ebf46350fd43a39b7f76d64fb50866efa1",
+      "createdAt": "2026-07-11T15:58:53.802Z"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "facebook-1",
+      "name": "Meta Sayfa Yöneticisi",
+      "platform": "facebook",
+      "isConnected": false,
+      "username": "@SirketSayfasi",
+      "credentials": {
+        "facebookPageId": "",
+        "facebookAccessToken": ""
+      },
+      "userId": "b6400e22-d08a-4ba4-b6aa-6157259b2e59"
+    },
+    {
+      "id": "instagram-1",
+      "name": "Instagram Business",
+      "platform": "instagram",
+      "isConnected": false,
+      "username": "@SirketUrunleri",
+      "credentials": {
+        "instagramAccountId": "",
+        "instagramAccessToken": ""
+      },
+      "userId": "b6400e22-d08a-4ba4-b6aa-6157259b2e59"
+    },
+    {
+      "id": "telegram-1",
+      "name": "Telegram Duyuru Kanalı",
+      "platform": "telegram",
+      "isConnected": false,
+      "username": "@SirketDuyuru",
+      "credentials": {
+        "telegramBotToken": "",
+        "telegramChatId": ""
+      },
+      "userId": "b6400e22-d08a-4ba4-b6aa-6157259b2e59"
+    },
+    {
+      "id": "linkedin-1",
+      "name": "LinkedIn Şirket Sayfası",
+      "platform": "linkedin",
+      "isConnected": false,
+      "username": "@SirketLinkedIn",
+      "credentials": {
+        "linkedinAccountId": "",
+        "linkedinAccessToken": ""
+      },
+      "userId": "b6400e22-d08a-4ba4-b6aa-6157259b2e59"
+    },
+    {
+      "id": "twitter-1",
+      "name": "X / Twitter Kurumsal",
+      "platform": "twitter",
+      "isConnected": false,
+      "username": "@SirketX",
+      "credentials": {
+        "twitterApiKey": "",
+        "twitterApiSecret": "",
+        "twitterAccessToken": "",
+        "twitterAccessSecret": ""
+      },
+      "userId": "b6400e22-d08a-4ba4-b6aa-6157259b2e59"
+    }
+  ],
+  "posts": [],
+  "logs": [
+    {
+      "id": "77460612-7ccc-41f0-8aa3-4843e41afd54",
+      "userId": "b6400e22-d08a-4ba4-b6aa-6157259b2e59",
+      "timestamp": "2026-07-11T15:58:53.805Z",
+      "level": "success",
+      "platform": "system",
+      "message": "Yeni kullanıcı kaydı oluşturuldu: furkan"
+    }
+  ]
+}

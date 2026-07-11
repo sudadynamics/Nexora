@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AccountConfig } from '../types';
-import { Shield, Key, Eye, EyeOff, Check, AlertCircle, Link, RefreshCw, Send, HelpCircle } from 'lucide-react';
+import { Shield, Key, Eye, EyeOff, Check, AlertCircle, Link, RefreshCw, Send, HelpCircle, Facebook, Instagram, Send as TelegramIcon, Linkedin, Twitter } from 'lucide-react';
 
 interface AccountSettingsProps {
   accounts: AccountConfig[];
@@ -50,7 +50,7 @@ export default function AccountSettings({
       } else {
         setTestStates(prev => ({ ...prev, [acc.id]: 'error' }));
       }
-    }, 1500);
+    }, 1200);
   };
 
   const getPlatformLabelColor = (platform: string) => {
@@ -58,21 +58,36 @@ export default function AccountSettings({
       case 'facebook': return 'text-blue-500 bg-blue-50/10 border-blue-500/20';
       case 'instagram': return 'text-pink-500 bg-pink-50/10 border-pink-500/20';
       case 'telegram': return 'text-sky-500 bg-sky-50/10 border-sky-500/20';
+      case 'linkedin': return 'text-indigo-500 bg-indigo-50/10 border-indigo-500/20';
+      case 'twitter': return 'text-slate-300 bg-slate-50/10 border-slate-500/20';
       default: return 'text-gray-500';
+    }
+  };
+
+  const getPlatformIcon = (platform: string) => {
+    switch (platform) {
+      case 'facebook': return <Facebook className="w-5 h-5 text-blue-500" />;
+      case 'instagram': return <Instagram className="w-5 h-5 text-pink-500" />;
+      case 'telegram': return <TelegramIcon className="w-5 h-5 text-sky-500" />;
+      case 'linkedin': return <Linkedin className="w-5 h-5 text-indigo-500" />;
+      case 'twitter': return <Twitter className="w-5 h-5 text-slate-350" />;
+      default: return null;
     }
   };
 
   const telegramSetupHelp = "Telegram yardım: BotFather üzerinden @BotFather ile sohbet açarak yeni bir bot oluşturun ve verilen Access Token'ı buraya girin. Chat ID kısmına ise botunuzun yönetici olduğu kanalın kullanıcı adını (@kanal_adi) veya ID'sini yazın.";
   const facebookSetupHelp = "Facebook yardım: Meta for Developers portalından uygulama oluşturun ve Sayfa Ayarları > Gelişmiş Mesajlaşma veya Yetki İzinleri altından edindiğiniz Sayfa Giriş Simgesini (Page Access Token) ve Sayfa ID'sini girin.";
   const instagramSetupHelp = "Instagram yardım: Facebook Sayfanıza bağlı profesyonel bir Instagram İşletme Hesabı gerektirir. Meta Graph API ile Instagram Business Account ID ve erişim belirtecini girerek entegre edin.";
+  const linkedinSetupHelp = "LinkedIn yardım: LinkedIn Developer portalından uygulama oluşturun ve 'Share on LinkedIn' yetkilerini alarak Page/User Access Token'ı ve organizasyon/kişi URN ID'nizi (urn:li:person:ID veya urn:li:organization:ID) girin.";
+  const twitterSetupHelp = "X (Twitter) yardım: X Developer Portal'dan Free veya Basic plan dahilinde proje oluşturarak edindiğiniz API Key ve Secret bilgilerini girin.";
 
   return (
     <div className="space-y-6" id="account-settings-component">
       {/* Simulation Toggle Alert */}
       <div className={`p-4 rounded-xl border transition-all duration-300 flex flex-col md:flex-row md:items-center md:justify-between gap-4 ${
         simulationMode 
-          ? 'bg-amber-950/20 border-amber-800/40 text-amber-200' 
-          : 'bg-emerald-950/20 border-emerald-800/40 text-emerald-200'
+          ? 'bg-amber-950/20 border-amber-800/40 text-amber-250' 
+          : 'bg-emerald-950/20 border-emerald-800/40 text-emerald-250'
       }`}>
         <div className="flex items-start space-x-3">
           <Shield className={`w-5 h-5 shrink-0 ${simulationMode ? 'text-amber-400' : 'text-emerald-400'}`} />
@@ -115,17 +130,13 @@ export default function AccountSettings({
               <div>
                 <div className="flex items-center justify-between border-b border-slate-800/60 pb-3 mb-4">
                   <div className="flex items-center space-x-2.5">
-                    {acc.avatarUrl ? (
-                      <img src={acc.avatarUrl} alt={acc.name} className="w-8 h-8 rounded-full border border-slate-700 object-cover" />
-                    ) : (
-                      <span className={`w-8 h-8 rounded-full border font-bold flex items-center justify-center text-xs ${getPlatformLabelColor(acc.platform)}`}>
-                        {acc.platform.substring(0,2).toUpperCase()}
-                      </span>
-                    )}
+                    <span className={`w-8 h-8 rounded-full border font-bold flex items-center justify-center text-xs ${getPlatformLabelColor(acc.platform)}`}>
+                      {getPlatformIcon(acc.platform)}
+                    </span>
                     <div>
                       <h4 className="text-sm font-semibold text-slate-200">{acc.name}</h4>
-                      <div className="flex items-center space-x-1">
-                        <span className={`text-[10px] px-1.5 py-0.2 rounded font-medium tracking-wider uppercase border ${getPlatformLabelColor(acc.platform)}`}>
+                      <div className="flex items-center space-x-1 mt-0.5">
+                        <span className={`text-[9px] px-1.5 py-0.2 rounded font-bold tracking-wider uppercase border ${getPlatformLabelColor(acc.platform)}`}>
                           {acc.platform}
                         </span>
                       </div>
@@ -149,10 +160,10 @@ export default function AccountSettings({
                     <>
                       <div>
                         <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center justify-between">
-                          <span>Bot JSON Token</span>
-                          <span className="group relative cursor-pointer text-slate-500 hover:text-indigo-400">
+                          <span>Bot Erişim Token (Token)</span>
+                          <span className="group relative cursor-pointer text-slate-550 hover:text-indigo-400">
                             <HelpCircle className="w-3.5 h-3.5" />
-                            <span className="absolute z-10 bottom-full right-0 w-64 p-2 bg-slate-950 text-slate-300 font-sans font-normal text-[10px] rounded border border-slate-800 shadow-md invisible group-hover:visible transition-all">
+                            <span className="absolute z-10 bottom-full right-0 w-64 p-2 bg-slate-950 text-slate-350 font-sans font-normal text-[10px] rounded border border-slate-800 shadow-md invisible group-hover:visible transition-all">
                               {telegramSetupHelp}
                             </span>
                           </span>
@@ -176,7 +187,7 @@ export default function AccountSettings({
                       </div>
                       <div>
                         <label className="block text-[11px] font-medium text-slate-400 mb-1">
-                          Alıcı Kanal / Sohbet ID (Chat ID)
+                          Kanal Kullanıcı Adı veya Chat ID
                         </label>
                         <input
                           type="text"
@@ -194,9 +205,9 @@ export default function AccountSettings({
                       <div>
                         <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center justify-between">
                           <span>Sayfa Erişim Jetonu (Page Token)</span>
-                          <span className="group relative cursor-pointer text-slate-500 hover:text-indigo-400">
+                          <span className="group relative cursor-pointer text-slate-550 hover:text-indigo-400">
                             <HelpCircle className="w-3.5 h-3.5" />
-                            <span className="absolute z-10 bottom-full right-0 w-64 p-2 bg-slate-950 text-slate-300 font-sans font-normal text-[10px] rounded border border-slate-800 shadow-md invisible group-hover:visible transition-all">
+                            <span className="absolute z-10 bottom-full right-0 w-64 p-2 bg-slate-950 text-slate-350 font-sans font-normal text-[10px] rounded border border-slate-800 shadow-md invisible group-hover:visible transition-all">
                               {facebookSetupHelp}
                             </span>
                           </span>
@@ -235,10 +246,10 @@ export default function AccountSettings({
                     <>
                       <div>
                         <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center justify-between">
-                          <span>Instagram Erişim Simgesi</span>
-                          <span className="group relative cursor-pointer text-slate-500 hover:text-indigo-400">
+                          <span>Instagram Graph API Simgesi</span>
+                          <span className="group relative cursor-pointer text-slate-550 hover:text-indigo-400">
                             <HelpCircle className="w-3.5 h-3.5" />
-                            <span className="absolute z-10 bottom-full right-0 w-64 p-2 bg-slate-950 text-slate-300 font-sans font-normal text-[10px] rounded border border-slate-800 shadow-md invisible group-hover:visible transition-all">
+                            <span className="absolute z-10 bottom-full right-0 w-64 p-2 bg-slate-950 text-slate-350 font-sans font-normal text-[10px] rounded border border-slate-800 shadow-md invisible group-hover:visible transition-all">
                               {instagramSetupHelp}
                             </span>
                           </span>
@@ -246,7 +257,7 @@ export default function AccountSettings({
                         <div className="relative">
                           <input
                             type={isShow ? "text" : "password"}
-                            placeholder={simulationMode ? "Örn: IGA..." : "User/Graph API Token"}
+                            placeholder={simulationMode ? "Örn: IGA..." : "Instagram Access Token"}
                             value={acc.credentials.instagramAccessToken || ''}
                             onChange={(e) => handleCredentialChange(acc.id, 'instagramAccessToken', e.target.value)}
                             className="bg-slate-950 border border-slate-800 rounded px-3 py-1.5 text-xs w-full text-slate-200 focus:outline-none focus:border-indigo-500 pr-8 font-mono"
@@ -272,6 +283,90 @@ export default function AccountSettings({
                       </div>
                     </>
                   )}
+
+                  {acc.platform === 'linkedin' && (
+                    <>
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center justify-between">
+                          <span>LinkedIn API Token</span>
+                          <span className="group relative cursor-pointer text-slate-550 hover:text-indigo-400">
+                            <HelpCircle className="w-3.5 h-3.5" />
+                            <span className="absolute z-10 bottom-full right-0 w-64 p-2 bg-slate-950 text-slate-350 font-sans font-normal text-[10px] rounded border border-slate-800 shadow-md invisible group-hover:visible transition-all">
+                              {linkedinSetupHelp}
+                            </span>
+                          </span>
+                        </label>
+                        <div className="relative">
+                          <input
+                            type={isShow ? "text" : "password"}
+                            placeholder={simulationMode ? "Örn: LNET_..." : "OAuth Access Token"}
+                            value={acc.credentials.linkedinAccessToken || ''}
+                            onChange={(e) => handleCredentialChange(acc.id, 'linkedinAccessToken', e.target.value)}
+                            className="bg-slate-950 border border-slate-800 rounded px-3 py-1.5 text-xs w-full text-slate-200 focus:outline-none focus:border-indigo-500 pr-8 font-mono"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => toggleTokenVisibility(acc.id)}
+                            className="absolute right-2 top-2 text-slate-500 hover:text-slate-350"
+                          >
+                            {isShow ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-400 mb-1">Author URN ID (Kişi/Sayfa)</label>
+                        <input
+                          type="text"
+                          placeholder={simulationMode ? "Örn: urn:li:person:abcde" : "urn:li:organization:12345"}
+                          value={acc.credentials.linkedinAccountId || ''}
+                          onChange={(e) => handleCredentialChange(acc.id, 'linkedinAccountId', e.target.value)}
+                          className="bg-slate-950 border border-slate-800 rounded px-3 py-1.5 text-xs w-full text-slate-200 focus:outline-none focus:border-indigo-500 font-mono"
+                        />
+                      </div>
+                    </>
+                  )}
+
+                  {acc.platform === 'twitter' && (
+                    <>
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-400 mb-1 flex items-center justify-between">
+                          <span>X API Key</span>
+                          <span className="group relative cursor-pointer text-slate-550 hover:text-indigo-400">
+                            <HelpCircle className="w-3.5 h-3.5" />
+                            <span className="absolute z-10 bottom-full right-0 w-64 p-2 bg-slate-950 text-slate-350 font-sans font-normal text-[10px] rounded border border-slate-800 shadow-md invisible group-hover:visible transition-all">
+                              {twitterSetupHelp}
+                            </span>
+                          </span>
+                        </label>
+                        <div className="relative">
+                          <input
+                            type={isShow ? "text" : "password"}
+                            placeholder={simulationMode ? "Örn: twKey..." : "Consumer Key / API Key"}
+                            value={acc.credentials.twitterApiKey || ''}
+                            onChange={(e) => handleCredentialChange(acc.id, 'twitterApiKey', e.target.value)}
+                            className="bg-slate-950 border border-slate-800 rounded px-3 py-1.5 text-xs w-full text-slate-200 focus:outline-none focus:border-indigo-500 pr-8 font-mono"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => toggleTokenVisibility(acc.id)}
+                            className="absolute right-2 top-2 text-slate-500 hover:text-slate-350"
+                          >
+                            {isShow ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                          </button>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-[11px] font-medium text-slate-400 mb-1">X API Secret</label>
+                        <input
+                          type="password"
+                          placeholder="Consumer Secret Key"
+                          value={acc.credentials.twitterApiSecret || ''}
+                          onChange={(e) => handleCredentialChange(acc.id, 'twitterApiSecret', e.target.value)}
+                          className="bg-slate-950 border border-slate-800 rounded px-3 py-1.5 text-xs w-full text-slate-200 focus:outline-none focus:border-indigo-500 font-mono"
+                        />
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -279,7 +374,7 @@ export default function AccountSettings({
                 <button
                   onClick={() => testConnection(acc)}
                   disabled={isTst === 'testing'}
-                  className="flex-1 px-3 py-2 bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-slate-100 rounded text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors"
+                  className="flex-1 px-3 py-2 bg-slate-800 hover:bg-slate-755 text-slate-300 hover:text-slate-100 rounded text-xs font-semibold flex items-center justify-center space-x-1.5 transition-colors cursor-pointer"
                 >
                   {isTst === 'testing' ? (
                     <>
@@ -291,7 +386,8 @@ export default function AccountSettings({
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>Bağlantı Testi</span>
                     </>
-                  )}
+                  )
+                  }
                 </button>
                 {isTst === 'success' && (
                   <div className="flex items-center justify-center px-2 bg-emerald-900/30 text-emerald-400 rounded border border-emerald-800/50" title="Token doğrulandı!">
