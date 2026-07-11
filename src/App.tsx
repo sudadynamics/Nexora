@@ -864,19 +864,31 @@ export default function App() {
                                 {new Date(item.timestamp).toLocaleString('tr-TR')}
                               </span>
                               <div className="flex gap-1.5">
-                                {item.platforms.map((plat: any, pIdx: number) => (
-                                  <span 
-                                    key={pIdx} 
-                                    className={`text-[8px] font-bold px-1.5 py-0.2 rounded uppercase tracking-wider ${
-                                      plat.status === 'success' 
-                                        ? 'bg-emerald-950/50 text-emerald-400' 
-                                        : 'bg-rose-950/50 text-rose-400'
-                                    }`}
-                                    title={plat.errorMessage || 'Yayın başarılı! ID: ' + plat.postId}
-                                  >
-                                    {plat.platform.substring(0, 3)}
-                                  </span>
-                                ))}
+                                {item.results && item.results.length > 0 ? (
+                                  item.results.map((res: any, rIdx: number) => (
+                                    <span 
+                                      key={rIdx} 
+                                      className={`text-[8px] font-bold px-1.5 py-0.2 rounded uppercase tracking-wider ${
+                                        res.status === 'success' 
+                                          ? 'bg-emerald-950/50 text-emerald-400' 
+                                          : 'bg-rose-950/50 text-rose-400'
+                                      }`}
+                                      title={res.errorMessage || 'Yayın başarılı! ID: ' + res.postId}
+                                    >
+                                      {res.platform.substring(0, 3)}
+                                    </span>
+                                  ))
+                                ) : (
+                                  item.platforms.map((platName: string, pIdx: number) => (
+                                    <span 
+                                      key={pIdx} 
+                                      className="text-[8px] font-bold px-1.5 py-0.2 rounded uppercase tracking-wider bg-slate-950/55 text-slate-400 border border-slate-850"
+                                      title="Bekleniyor/Kuyrukta"
+                                    >
+                                      {platName.substring(0, 3)}
+                                    </span>
+                                  ))
+                                )}
                               </div>
                             </div>
 
